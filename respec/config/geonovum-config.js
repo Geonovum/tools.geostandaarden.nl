@@ -14,7 +14,8 @@ var organisationConfig = {
       id: "Geonovum",
       height: 67,
       width: 132,
-      url: "https://www.geonovum.nl/geo-standaarden"
+      url: "https://www.geonovum.nl/geo-standaarden",
+      ico: "https://docs.geostandaarden.nl/media/Geonovum.ico"
     }
   ],
 
@@ -65,7 +66,6 @@ var organisationConfig = {
       vv: "Proposed recommendation",
       def: "Recommendation",
       ld: "Living document",
-      basis: "Document",
       //eo: "Outdated version",
       //tg: "Rescinded version",
       no: "Norm",
@@ -84,7 +84,6 @@ var organisationConfig = {
       vv: "Versie ter vaststelling",
       def: "Vastgestelde versie",
       ld: "Levend document",
-      basis: "Document",
       //eo: "Verouderde versie",
       //tg: "Teruggetrokken versie",
       no: "Norm",
@@ -106,7 +105,6 @@ var organisationConfig = {
       wv: `Dit is een werkversie die op elk moment kan worden gewijzigd, verwijderd of vervangen door andere documenten. Het is geen stabiel document.`,
       cv: `Dit is een consultatieversie.`,
       vv: `Dit is de definitieve conceptversie van dit document. Wijzigingen naar aanleiding van consultaties zijn doorgevoerd.`,
-      basis: "Dit is een document zonder officiële status.",
       ld: "Dit is een levend document dat regelmatig gewijzigd wordt.",
     },
     en: {
@@ -115,7 +113,6 @@ var organisationConfig = {
       wv: `This is a working draft that can be changed, removed or replaced by other documents at any time. It is not a stable document.`,
       cv: `This is a stable draft, published for public comment.`,
       vv: `This is the final draft of this document. Edits resulting from consultations have been applied.`,
-      basis: "This document has no official standing.",
       ld: "This is a living document, which is updated regularly.",
     },
   },
@@ -125,7 +122,6 @@ var organisationConfig = {
     wv: "#FF0000",
     cv: "#045D9F",
     vv: "#045D9F",
-    basis: "#80CC28",
     ld: "#80CC28",
   },
 
@@ -134,8 +130,7 @@ var organisationConfig = {
       name: "Creative Commons 0 Public Domain Dedication",
       short: "CC0",
       url: "https://creativecommons.org/publicdomain/zero/1.0/",
-      image:
-        "https://docs.geostandaarden.nl/media/CC-Licentie.svg",
+      image: "https://docs.geostandaarden.nl/media/cc-zero.svg",
     },
     "cc-by": {
       name: "Creative Commons Attribution 4.0 International Public License",

@@ -14,7 +14,6 @@
     <specStatusText>
       <en>
         <geen>None</geen>
-        <basis>Document</basis>
         <ld>Living document</ld>
         <cv>Candidate recommendation</cv>
         <def>Recommendation</def>
@@ -23,7 +22,6 @@
       </en>
       <nl>
         <geen>Geen</geen>
-        <basis>Document</basis>
         <ld>Levend document</ld>
         <cv>Consultatieversie</cv>
         <def>Vastgestelde versie</def>
@@ -33,7 +31,6 @@
     </specStatusText>
     <labelColor>
       <geen>#000000</geen>
-      <basis>#80CC28</basis>
       <ld>#80CC28</ld>
       <cv>#045D9F</cv>
       <def>#045D9F</def>

@@ -6,7 +6,6 @@ var organisationConfig = {
   specStatusText: {
     en: {
       geen: "None",
-      basis: "Document",
       ld: "Living document",
       cv: "Candidate recommendation",
       def: "Recommendation",
@@ -15,7 +14,6 @@ var organisationConfig = {
     },
     nl: {
       geen: "Geen",
-      basis: "Document",
       ld: "Levend document",
       cv: "Consultatieversie",
       def: "Vastgestelde versie",
@@ -25,7 +23,6 @@ var organisationConfig = {
   },
   labelColor: {
     geen: "#000000",
-    basis: "#80CC28",
     ld: "#80CC28",
     cv: "#045D9F",
     def: "#045D9F",
@@ -66,22 +63,19 @@ var organisationConfig = {
       name: "Creative Commons 0 Public Domain Dedication",
       short: "CC0",
       url: "https://creativecommons.org/publicdomain/zero/1.0/",
-      image:
-        "https://tools.geostandaarden.nl/publication/organisation/geonovum/cc-zero.svg",
+      image: "https://docs.geostandaarden.nl/media/cc-zero.svg",
     },
     "cc-by": {
       name: "Creative Commons Attribution 4.0 International Public License",
       short: "CC-BY",
       url: "https://creativecommons.org/licenses/by/4.0/legalcode",
-      image:
-        "https://tools.geostandaarden.nl/publication/organisation/geonovum/cc-by.svg",
+      image: "https://docs.geostandaarden.nl/media/cc-by.svg",
     },
     "cc-by-nd": {
       name: "Creative Commons Naamsvermelding-GeenAfgeleideWerken 4.0 Internationaal",
       short: "CC-BY-ND",
       url: "https://creativecommons.org/licenses/by-nd/4.0/legalcode.nl",
-      image:
-        "https://tools.geostandaarden.nl/publication/organisation/geonovum/cc-by-nd.svg",
+      image: "https://docs.geostandaarden.nl/media/cc-by-nd.svg",
     },
   },
   nl_organisationStylesURL:
@@ -105,13 +99,13 @@ var organisationConfig = {
   ],
   logos: [
     {
-      src: "https://tools.geostandaarden.nl/publication/domain/dcat/Geonovum.svg",
+      src: "https://docs.geostandaarden.nl/media/Geonovum.svg",
       alt: "Geonovum",
       id: "geonovum",
       height: "67",
       width: "132",
       url: "https://www.geonovum.nl/geo-standaarden",
-      ico: "https://tools.geostandaarden.nl/publication/domain/dcat/Geonovum.ico",
+      ico: "https://docs.geostandaarden.nl/media/Geonovum.ico",
     },
   ],
   useLogo: true,
@@ -121,7 +115,6 @@ var organisationConfig = {
     en: {
       sotd: "Status of This Document",
       geen: "None",
-      basis: "This document has no official standing.",
       ld: "This is a living document, which is updated regularly.",
       cv: "This is a proposed recommendation approved by TO. Comments regarding this document may be sent to [address].",
       def: "This is the definitive version of this document. Edits resulting from consultations have been applied.",
@@ -131,7 +124,6 @@ var organisationConfig = {
     nl: {
       sotd: "Status van dit document",
       geen: "Geen",
-      basis: "Dit is een document zonder officiële status.",
       ld: "Dit is een levend document dat regelmatig gewijzigd wordt.",
       cv: "Dit is een door het TO goedgekeurde consultatieversie. Commentaar over dit document kan gestuurd worden naar [adres].",
       def: "Dit is de definitieve versie van dit document. Wijzigingen naar aanleiding van consultaties zijn doorgevoerd.",

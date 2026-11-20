@@ -9,7 +9,6 @@ var organisationConfig =
   specStatusText: {
     en: {
       geen: "None",
-      basis: "Document",
       ld: "Living document",
       cv: "Candidate recommendation",
       def: "Recommendation",
@@ -18,7 +17,6 @@ var organisationConfig =
     },
     nl: {
       geen: "Geen",
-      basis: "Document",
       ld: "Levend document",
       cv: "Consultatieversie",
       def: "Vastgestelde versie",
@@ -28,7 +26,6 @@ var organisationConfig =
   },
   labelColor: {
     geen: "#000000",
-    basis: "#80CC28",
     ld: "#80CC28",
     cv: "#045D9F",
     def: "#045D9F",
@@ -106,7 +103,6 @@ var organisationConfig =
     en: {
       sotd: "Status of This Document",
       geen: "None",
-      basis: "This document has no official standing.",
       ld: "This is a living document, which is updated regularly.",
       cv: "This is a proposed recommendation. Comments can be submitted via the consultation procedure published as a news item on www.geonovum.nl.",
       def: "This is the definitive version of this document. Edits resulting from consultations have been applied.",
@@ -116,7 +112,6 @@ var organisationConfig =
     nl: {
       sotd: "Status van dit document",
       geen: "Geen",
-      basis: "Dit is een document zonder officiële status.",
       ld: "Dit is een levend document dat regelmatig gewijzigd wordt.",
       cv: "Dit is een consultatieversie. Commentaar kan ingediend worden via de consultatieprocedure gepubliceerd als nieuwsbericht op www.geonovum.nl.",
       def: "Dit is de definitieve versie van dit document. Wijzigingen naar aanleiding van consultaties zijn doorgevoerd.",
