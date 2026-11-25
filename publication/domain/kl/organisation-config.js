@@ -30,7 +30,7 @@ var organisationConfig =
     cv: "#045D9F",
     def: "#045D9F",
     vv: "#045D9F",
-    wv: "#FF0000"
+    wv: "#EE0000"
   },
   specTypeText: {
     en: {
