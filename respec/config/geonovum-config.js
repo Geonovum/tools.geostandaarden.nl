@@ -1175,9 +1175,9 @@ var organisationConfig = {
   }
 }
 
-function wrapperMermaidCreateFigures(_config, document) {
+async function wrapperMermaidCreateFigures(_config, document) {
   if (window.respecMermaid && window.respecMermaid.createFigures) {
-    window.respecMermaid.createFigures(_config, document);
+    await window.respecMermaid.createFigures(_config, document);
 
     const mermaidImages = document.querySelectorAll('figure pre img');
     for (const img of mermaidImages) {    
