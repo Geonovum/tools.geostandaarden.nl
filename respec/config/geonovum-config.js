@@ -1191,7 +1191,7 @@ async function wrapperMermaidCreateFigures(_config, document) {
 
       // to fix mermaid 1.3.0 zero width/height  
       if (img.naturalWidth > 0 && img.width == 0) {
-        img.style = null;
+        //img.style = null;
         img.classList.add("mermaid");
         //img.width = img.naturalWidth; ///3*2;
         //img.height = img.naturalHeight; ///3*2;
@@ -1201,7 +1201,7 @@ async function wrapperMermaidCreateFigures(_config, document) {
         img.onload = (e) => { 
           const imgEl = e.target; 
           if (imgEl.width == 0) { 
-            imgEl.style = null;
+            //imgEl.style = null;
             imgEl.classList.add("mermaid");
             //imgEl.width = imgEl.naturalWidth; ///3*2;
             //imgEl.height = imgEl.naturalHeight; ///3*2;
