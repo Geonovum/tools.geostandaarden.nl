@@ -22,10 +22,11 @@ var organisationConfig = {
 
   // !important: order of mermaid figure handling
   // mermaid.mjs/generateMermaidFigures plugin is intended for .mermaid files.
-  postProcess: [window.respecMermaid.createFigures,
+  postProcess: [wrapperMermaidCreateFigures,
     localizeGitHubHeaderLinks,
-    solveMermaidDeficiencies], //, generateMermaidFigures ],
-
+    solveMermaidDeficiencies,
+    // generateMermaidFigures,
+  ],
   latestVersion: [
     "nl_organisationPublishURL",
     "pubDomain",
@@ -127,8 +128,8 @@ var organisationConfig = {
 
   labelColor: {
     def: "#045D9F",
-    wv: "#FF0000",
-    cv: "#045D9F",
+    wv: "#EE0000",
+    cv: "#030303",
     vv: "#045D9F",
     ld: "#80CC28",
     eo: "#444",
@@ -1190,11 +1191,11 @@ function missingOrIsEmpty(items) {
 function solveMermaidDeficiencies(_config, document) {
   const mermaidImages = document.querySelectorAll('figure pre img');
   for (const img of mermaidImages) {    
-    // missing alt text      
-    if (img.alt == null || img.alt == "") {
+    // missing alt text -> niet dupliceren van informatie maar lege alt    
+    if (img.alt == null) {
       var figtext = img.parentElement.parentElement.querySelector("figcaption span");
       if (figtext !== null) {
-          img.alt = figtext.innerText;
+          img.alt = ""; // figtext.innerText;
       }
     }
 
@@ -1218,6 +1219,12 @@ function solveMermaidDeficiencies(_config, document) {
       };
     }
   }
+}
+
+
+function wrapperMermaidCreateFigures(_config, document) {
+  if (window.respecMermaid && window.respecMermaid.createFigures)
+     window.respecMermaid.createFigures(_config, document);
 }
 
 function localizeGitHubHeaderLinks(_config, document) {
