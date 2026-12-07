@@ -19,9 +19,11 @@ var organisationConfig = {
     }
   ],
 
-  postProcess: [window.respecMermaid.createFigures,
-    localizeGitHubHeaderLinks],
-
+  postProcess: [wrapperMermaidCreateFigures,
+    //window.respecMermaid.createFigures,
+    localizeGitHubHeaderLinks,
+  ],
+  
   latestVersion: [
     "nl_organisationPublishURL",
     "pubDomain",
@@ -1171,6 +1173,11 @@ var organisationConfig = {
       id: "WMCC11",
     }
   }
+}
+
+function wrapperMermaidCreateFigures(_config, document) {
+  if (window.respecMermaid && window.respecMermaid.createFigures)
+     window.respecMermaid.createFigures(_config, document);
 }
 
 function localizeGitHubHeaderLinks(_config, document) {
