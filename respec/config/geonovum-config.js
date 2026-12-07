@@ -23,7 +23,7 @@ var organisationConfig = {
     //window.respecMermaid.createFigures,
     localizeGitHubHeaderLinks,
   ],
-  
+
   latestVersion: [
     "nl_organisationPublishURL",
     "pubDomain",
@@ -1176,8 +1176,40 @@ var organisationConfig = {
 }
 
 function wrapperMermaidCreateFigures(_config, document) {
-  if (window.respecMermaid && window.respecMermaid.createFigures)
-     window.respecMermaid.createFigures(_config, document);
+  if (window.respecMermaid && window.respecMermaid.createFigures) {
+    window.respecMermaid.createFigures(_config, document);
+
+    const mermaidImages = document.querySelectorAll('figure pre img');
+    for (const img of mermaidImages) {    
+      // missing alt text -> niet dupliceren van informatie maar lege alt    
+      if (img.alt == null) {
+        var figtext = img.parentElement.parentElement.querySelector("figcaption span");
+        if (figtext !== null) {
+            img.alt = ""; // figtext.innerText;
+        }
+      }
+
+      // to fix mermaid 1.3.0 zero width/height  
+      if (img.naturalWidth > 0 && img.width == 0) {
+        img.style = null;
+        img.classList.add("mermaid");
+        //img.width = img.naturalWidth; ///3*2;
+        //img.height = img.naturalHeight; ///3*2;
+      }
+      else {
+        // Handle image load success
+        img.onload = (e) => { 
+          const imgEl = e.target; 
+          if (imgEl.width == 0) { 
+            imgEl.style = null;
+            imgEl.classList.add("mermaid");
+            //imgEl.width = imgEl.naturalWidth; ///3*2;
+            //imgEl.height = imgEl.naturalHeight; ///3*2;
+          }
+        };
+      }
+    }
+  }
 }
 
 function localizeGitHubHeaderLinks(_config, document) {
