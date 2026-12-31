@@ -23,9 +23,9 @@ var organisationConfig = {
   // !important: order of mermaid figure handling
   // mermaid.mjs/generateMermaidFigures plugin is intended for .mermaid files.
   postProcess: [wrapperMermaidCreateFigures,
+    //window.respecMermaid.createFigures,
     localizeGitHubHeaderLinks,
-    solveMermaidDeficiencies,
-    // generateMermaidFigures,
+    //solveMermaidDeficiencies,
   ],
   latestVersion: [
     "nl_organisationPublishURL",
@@ -157,6 +157,7 @@ var organisationConfig = {
     },
   },
 
+  // TODO uit json?
   localBiblio: {
     SemVer: {
       href: "https://semver.org",
@@ -1188,6 +1189,7 @@ function missingOrIsEmpty(items) {
   return items === undefined || items.length === 0;
 }
 
+// niet in gebruik, zie postProcess
 function solveMermaidDeficiencies(_config, document) {
   const mermaidImages = document.querySelectorAll('figure pre img');
   for (const img of mermaidImages) {    
@@ -1221,7 +1223,6 @@ function solveMermaidDeficiencies(_config, document) {
   }
 }
 
-
 function wrapperMermaidCreateFigures(_config, document) {
   if (window.respecMermaid && window.respecMermaid.createFigures)
      window.respecMermaid.createFigures(_config, document);
@@ -1252,7 +1253,13 @@ function localizeGitHubHeaderLinks(_config, document) {
  * <script class="remove" type="module" src="js/config.mjs"></script>
  * ```
  *
- * In `js/config.mjs` moet het volgende staan:
+ * of (mét defer):
+ *
+ * ```html
+ * <script class="remove" type="module" src="js/config.js" defer></script>
+ * ```
+ *
+ * In `js/config.mjs` of `js/config.js` moet het volgende staan:
  *
  * ```js
  * import { loadRespecWithConfiguration } from "https://tools.geostandaarden.nl/respec/config/geonovum-config.mjs";
@@ -1276,13 +1283,15 @@ export function loadRespecWithConfiguration(localConfig) {
     ...localConfig.localBiblio,
   };
 
-   document.title = respecConfig.title;
+  document.title = respecConfig.title;
 
-   globalThis.respecConfig = respecConfig;
+  // global this: hierdoor is respecConfig globaal beschikbaar, werkt ook met Node.js
+  // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/globalThis
+  globalThis.respecConfig = respecConfig;
 
   // vanwege module is CORS nodig en adviseert Logius om onderstaande te gebruiken
   // zie ook https://github.com/Logius-standaarden/respec/issues/108
-  //import("https://logius-standaarden.github.io/publicatie/respec/builds/respec-nlgov.js");
-  // https://zoot-inge.github.io/respec/
-  import("https://zoot-inge.github.io/respec/builds/respec-nlgov.js");
+  import("https://logius-standaarden.github.io/publicatie/respec/builds/respec-nlgov.js");
+  // fork op https://zoot-inge.github.io/respec/
+  // import("https://zoot-inge.github.io/respec/builds/respec-nlgov.js");
 }
