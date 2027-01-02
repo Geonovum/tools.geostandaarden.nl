@@ -1283,11 +1283,12 @@ export function loadRespecWithConfiguration(localConfig) {
     ...localConfig.localBiblio,
   };
 
-  document.title = respecConfig.title;
+  // node.js
+  document?.title = respecConfig.title;
 
   // global this: hierdoor is respecConfig globaal beschikbaar, werkt ook met Node.js
   // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/globalThis
-  globalThis.respecConfig = respecConfig;
+  globalThis?.respecConfig = respecConfig;
 
   // vanwege module is CORS nodig en adviseert Logius om onderstaande te gebruiken
   // zie ook https://github.com/Logius-standaarden/respec/issues/108
